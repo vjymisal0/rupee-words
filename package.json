@@ -1,6 +1,7 @@
 {
   "name": "rupee-words",
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "funding": "https://github.com/sponsors/vjymisal0",
   "type": "module",
   "description": "Zero-dependency, ultra-fast Indian Rupee & numbering system converter for GST invoices, cheques, and financial applications.",
   "author": "Vijay Misal <misalvijay153@gmail.com>",

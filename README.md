@@ -283,3 +283,7 @@ The primary API converts numeric amounts to Indian numbering-system words, inclu
 ## Limitations
 
 This package formats values locally; it does not perform currency conversion, tax calculation, or financial validation.
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
