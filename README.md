@@ -286,4 +286,4 @@ This package formats values locally; it does not perform currency conversion, ta
 
 ## Support
 
-[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
