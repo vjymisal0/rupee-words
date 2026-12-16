@@ -1,12 +1,13 @@
 # rupee-words
 
-[![npm version](https://img.shields.io/npm/v/rupee-words.svg?color=cb3837&style=flat-square)](https://www.npmjs.com/package/rupee-words)
+[![npm version](https://img.shields.io/npm/v/rupee-words.svg?color=cb3837)](https://www.npmjs.com/package/rupee-words)
+[![npm downloads](https://img.shields.io/npm/dm/rupee-words.svg)](https://www.npmjs.com/package/rupee-words)
 [![CI](https://github.com/vjymisal0/rupee-words/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/rupee-words/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/rupee-words?color=success&style=flat-square)](https://bundlephobia.com/package/rupee-words)
-[![types](https://img.shields.io/badge/types-TypeScript-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg?style=flat-square)](https://www.npmjs.com/package/rupee-words)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/vjymisal0/rupee-words/pulls)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/rupee-words?color=success)](https://bundlephobia.com/package/rupee-words)
+[![types](https://img.shields.io/badge/types-TypeScript-blue.svg)](https://www.typescriptlang.org/)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/rupee-words)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/vjymisal0/rupee-words/pulls)
 
 > **Zero-dependency, ultra-fast number-to-words converter tailored for the Indian numbering system and Indian Rupee financial invoicing (GST invoices, cheques, receipts, e-commerce).**
 
@@ -272,10 +273,6 @@ Feel free to check [issues page](https://github.com/vjymisal0/rupee-words/issues
 
 ---
 
-## 📄 License
-
-Distributed under the [MIT License](./LICENSE). Copyright (c) 2026 Vijay Misal.
-
 ## API
 
 The primary API converts numeric amounts to Indian numbering-system words, including lakhs and crores. See the exported TypeScript declarations for the complete signature.
@@ -283,6 +280,10 @@ The primary API converts numeric amounts to Indian numbering-system words, inclu
 ## Limitations
 
 This package formats values locally; it does not perform currency conversion, tax calculation, or financial validation.
+
+## 📄 License
+
+MIT
 
 ## Support
 
