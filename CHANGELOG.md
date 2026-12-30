@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- Stricter: a string with a comma between digits after the decimal point, such as `1.234,56`, now throws `Invalid number format`. Before, it was read as 1.23.
+- Fixed numbers that JavaScript writes with an exponent, which are those from 1e21 up and those below 0.000001. `toRupeeWords(1e21)` returned "Rupees One Thousand Twenty-One Only", and `toRupeeWords(1e-7)` returned "Rupees One Thousand Only". A tiny remainder from a subtraction, such as `0.3 - 0.2 - 0.1`, now gives "Zero Rupees Only".
+- Fixed `toIndianWords` and `numberOnly` rounding the whole part while also saying every decimal. `toIndianWords(1.999)` returned "Two Point Nine Nine Nine" and now returns "One Point Nine Nine Nine".
+- Fixed `toIndianWords` and `numberOnly` dropping the minus sign of numbers between -0.005 and 0.
+- Fixed a stack overflow on strings with around 100,000 digits.
+- An empty `negativePrefix`, `decimalConnector` or currency name no longer leaves a leading or double space.
+- The README no longer says that the output follows Reserve Bank of India or GST rules for wording, and no longer gives speed figures that contradicted each other.
+
 ## 1.1.4
 
 - README: npm downloads badge, default badge style; License and Support are the last sections.

@@ -1,19 +1,19 @@
 {
   "name": "rupee-words",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
   ],
   "type": "module",
-  "description": "Zero-dependency, ultra-fast Indian Rupee & numbering system converter for GST invoices, cheques, and financial applications.",
+  "description": "Zero-dependency Indian Rupee & numbering system converter for GST invoices, cheques, and financial applications.",
   "author": {
     "name": "Vijay Misal",
     "email": "misalvijay153@gmail.com",
     "url": "https://github.com/vjymisal0"
   },
   "license": "MIT",
-  "homepage": "https://github.com/vjymisal0/rupee-words#readme",
+  "homepage": "https://rupee-words.vijaymisal.tech",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vjymisal0/rupee-words.git"

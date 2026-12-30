@@ -39,6 +39,13 @@ export function toDecimalWords(decStr: string): string {
 }
 
 /**
+ * Joins words with single spaces and skips empty ones, such as an empty `negativePrefix`.
+ */
+export function joinWords(...words: string[]): string {
+  return words.filter(Boolean).join(' ');
+}
+
+/**
  * Applies letter casing according to the specified WordCase.
  */
 export function applyCase(text: string, wordCase: WordCase): string {
@@ -57,9 +64,28 @@ export function applyCase(text: string, wordCase: WordCase): string {
 }
 
 /**
- * Validates and parses a number or string amount into normalized integer and paise components.
+ * Writes a non-negative number in plain digits. JavaScript uses an exponent for numbers
+ * from 1e21 up and below 0.000001, such as "1.5e+21" and "1e-7".
  */
-export function cleanAndParseAmount(amount: number | string): ParsedAmount {
+function toPlainDigits(value: number): string {
+  const [mantissa = '', exponent] = String(value).split('e');
+  if (exponent === undefined) return mantissa;
+
+  const [whole = '', fraction = ''] = mantissa.split('.');
+  const digits = whole + fraction;
+  const point = whole.length + Number(exponent);
+  if (point <= 0) return `0.${'0'.repeat(-point)}${digits}`;
+  return `${digits.slice(0, point).padEnd(point, '0')}.${digits.slice(point)}`;
+}
+
+/**
+ * Validates a number or string amount and splits it into sign, whole part and decimals, without rounding.
+ */
+export function splitAmount(amount: number | string): {
+  isNegative: boolean;
+  intPart: string;
+  decPart: string;
+} {
   if (amount === null || amount === undefined) {
     throw new TypeError('Amount must be a number or string');
   }
@@ -76,14 +102,19 @@ export function cleanAndParseAmount(amount: number | string): ParsedAmount {
     }
     if (amount < 0) {
       isNegative = true;
-      str = String(Math.abs(amount));
+      str = toPlainDigits(Math.abs(amount));
     } else {
-      str = String(amount);
+      str = toPlainDigits(amount);
     }
   } else if (typeof amount === 'string') {
     str = amount.trim();
     if (str === '') {
       throw new TypeError('Amount cannot be empty');
+    }
+    // A comma after the decimal point is not Indian or Western grouping: "1.234,56" would be read as 1.23
+    const point = str.indexOf('.');
+    if (point >= 0 && /,\d/.test(str.slice(point))) {
+      throw new TypeError(`Invalid number format: "${amount}"`);
     }
     // Remove formatting commas
     str = str.replace(/,/g, '');
@@ -105,8 +136,19 @@ export function cleanAndParseAmount(amount: number | string): ParsedAmount {
 
   // Split integer and decimal parts
   const parts = str.split('.');
-  let intPart = (parts[0] || '0').replace(/^0+/, '') || '0';
+  const intPart = (parts[0] || '0').replace(/^0+/, '') || '0';
   const decPart = parts[1] || '';
+
+  return { isNegative, intPart, decPart };
+}
+
+/**
+ * Validates and parses a number or string amount into normalized integer and paise components.
+ */
+export function cleanAndParseAmount(amount: number | string): ParsedAmount {
+  const split = splitAmount(amount);
+  const { decPart } = split;
+  let { isNegative, intPart } = split;
 
   // Calculate paise (0 - 99) with standard 2-decimal rounding
   let paise = 0;

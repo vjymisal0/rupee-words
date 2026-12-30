@@ -9,9 +9,9 @@
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/rupee-words)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/vjymisal0/rupee-words/pulls)
 
-> **Zero-dependency, ultra-fast number-to-words converter tailored for the Indian numbering system and Indian Rupee financial invoicing (GST invoices, cheques, receipts, e-commerce).**
+> **Zero-dependency number-to-words converter for the Indian numbering system and Indian Rupee amounts (GST invoices, cheques, receipts, e-commerce).** Try it at [rupee-words.vijaymisal.tech](https://rupee-words.vijaymisal.tech).
 
-Converts currency amounts and numbers into standard Indian English words adhering to Reserve Bank of India (RBI) cheque norms, Indian Banking standards, and GST (Goods and Services Tax) invoice conventions.
+Converts currency amounts and numbers into Indian English words, in the style commonly written on cheques and invoices in India. It is not affiliated with the Reserve Bank of India or any tax authority, and does not check your document against their rules.
 
 ---
 
@@ -19,7 +19,7 @@ Converts currency amounts and numbers into standard Indian English words adherin
 
 - 🇮🇳 **Indian Numbering Scale**: Native support for **Lakhs**, **Crores**, **Arab**, **Kharab**, **Neel**, **Padma**, **Shankh**, and **Maha Shankh**.
 - 🧮 **Arbitrarily Large Numbers**: Supports `string` inputs to completely avoid JavaScript IEEE 754 float precision loss on massive numbers.
-- 🧾 **GST & Cheque Compliant**: Formats as standard banking convention: `"Rupees ... Only"` with fractional Paise.
+- 🧾 **Cheque and Invoice Wording**: Uses the common form: `"Rupees ... Only"` with fractional Paise.
 - 🪙 **Accurate Paise Handling**: Accurately formats single-digit paise (`.05` -> `"Five Paise Only"`), double-digit paise (`.50` -> `"Fifty Paise Only"`), and fractional rounding (`99.999` -> `"Rupees One Hundred Only"`).
 - 🔠 **Multiple Case Formats**: Supports `'title'`, `'upper'`, `'lower'`, and `'sentence'` casing.
 - ➖ **Negative Numbers**: Financial negative / credit note amounts (`"Minus Rupees ..."` or configurable).
@@ -70,7 +70,7 @@ console.log(toRupeeWords('150245.50'));
 
 ### 1. Indian GST Tax Invoicing
 
-Standard Indian tax invoices require the total payable amount in words at the bottom of the invoice:
+Many Indian invoices show the total payable amount in words at the bottom:
 
 ```typescript
 import { toRupeeWords } from 'rupee-words';
@@ -234,13 +234,10 @@ toRupeeWords(-500, { negativePrefix: 'Negative' });
 
 ---
 
-## ⚡ Performance & Benchmarks
+## ⚡ Size
 
-`rupee-words` is built from scratch for high-throughput fintech pipelines, web servers, and client applications.
-
-- **Zero runtime dependencies**: Minimal footprint, zero supply-chain risk.
-- **Fast string algorithms**: Avoids heavy BigInt conversions or regular expression overhead during number chunking.
-- **Sub-microsecond conversions**: Processes over **500,000+ conversions per second** on modern V8 engines.
+- Zero runtime dependencies.
+- Under 3 KB minified and compressed.
 
 ---
 
@@ -256,6 +253,7 @@ toRupeeWords('abc');        // Throws TypeError: Invalid number format: "abc"
 toRupeeWords(NaN);          // Throws RangeError: Amount cannot be NaN
 toRupeeWords(Infinity);     // Throws RangeError: Amount must be finite
 toRupeeWords(null as any);  // Throws TypeError: Amount must be a number or string
+toRupeeWords('1.234,56');   // Throws TypeError: Invalid number format: "1.234,56"
 ```
 
 ---
@@ -280,6 +278,10 @@ The primary API converts numeric amounts to Indian numbering-system words, inclu
 ## Limitations
 
 This package formats values locally; it does not perform currency conversion, tax calculation, or financial validation.
+
+- Amounts are rounded to the nearest paisa. `toIndianWords` and `numberOnly` do not round: they say every decimal.
+- A JavaScript number holds about 15 to 17 digits. Pass longer amounts as strings.
+- Strings can have commas, a sign and spaces around them. A currency symbol, an exponent (`1e5`) and non-English digits are refused.
 
 ## 📄 License
 
